@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Scissors } from "lucide-react";
 import { useLang } from "@/context/LanguageContext";
+import InstallButton from "@/components/pwa/InstallButton";
 
 export default function Footer() {
   const { t } = useLang();
@@ -20,6 +21,9 @@ export default function Footer() {
           <p className="mt-3 max-w-xs text-sm text-brand-200">
             {t("footer.about")}
           </p>
+          <div className="mt-4">
+            <InstallButton />
+          </div>
         </div>
 
         <div>

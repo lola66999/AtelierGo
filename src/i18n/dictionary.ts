@@ -62,7 +62,7 @@ const uz = {
   "share.more": "Boshqa ilovalar",
   "share.text": "{name}: AtelierGo'da tikuvchi",
 
-    // Banner slaydlari
+  // Banner slaydlari
   "hero.s2.title": "Ishlar portfoliosini ko'ring",
   "hero.s2.text":
     "Tikuvchilarning haqiqiy ishlari bilan tanishing va o'zingizga mosini tanlang.",
@@ -74,6 +74,12 @@ const uz = {
     "Profil yarating, narxlarni belgilang va yaqin atrofdagi mijozlarga ko'rinib turing.",
   "hero.prev": "Oldingi",
   "hero.next": "Keyingi",
+
+  // Dark mode va PWA
+  "theme.toggle": "Rejimni almashtirish",
+  "pwa.install": "Ilovani o'rnatish",
+  "pwa.iosHelp":
+    "Safari'da «Ulashish» tugmasini bosing, so'ng «Bosh ekranga qo'shish» ni tanlang.",
 };
 
 export type TKey = keyof typeof uz;
@@ -136,9 +142,8 @@ const ru: Dict = {
   "share.more": "Другие приложения",
   "share.text": "{name}: мастер на AtelierGo",
 
-    "hero.s2.title": "Смотрите портфолио работ",
-  "hero.s2.text":
-    "Изучите реальные работы мастеров и выберите подходящего.",
+  "hero.s2.title": "Смотрите портфолио работ",
+  "hero.s2.text": "Изучите реальные работы мастеров и выберите подходящего.",
   "hero.s3.title": "Оформите заказ онлайн",
   "hero.s3.text":
     "Отправьте заявку, мастер ответит, а вы будете следить за статусом заказа.",
@@ -147,6 +152,11 @@ const ru: Dict = {
     "Создайте профиль, укажите цены и станьте заметны для клиентов поблизости.",
   "hero.prev": "Назад",
   "hero.next": "Вперёд",
+
+  "theme.toggle": "Сменить тему",
+  "pwa.install": "Установить приложение",
+  "pwa.iosHelp":
+    "В Safari нажмите «Поделиться», затем выберите «На экран Домой».",
 };
 
 const en: Dict = {
@@ -195,7 +205,8 @@ const en: Dict = {
   "banner.title": "Are you a tailor?",
   "banner.text": "Create a profile, add your portfolio and find new clients.",
   "banner.updateTitle": "Update your profile",
-  "banner.updateText": "Add new work and prices so clients can find you faster.",
+  "banner.updateText":
+    "Add new work and prices so clients can find you faster.",
   "banner.toDashboard": "Go to dashboard",
 
   "share.button": "Share",
@@ -204,7 +215,7 @@ const en: Dict = {
   "share.more": "More apps",
   "share.text": "{name}: tailor on AtelierGo",
 
-    "hero.s2.title": "Browse real portfolios",
+  "hero.s2.title": "Browse real portfolios",
   "hero.s2.text": "See tailors' actual work and choose the one that suits you.",
   "hero.s3.title": "Place your order online",
   "hero.s3.text":
@@ -214,6 +225,10 @@ const en: Dict = {
     "Create a profile, set your prices and be seen by clients nearby.",
   "hero.prev": "Previous",
   "hero.next": "Next",
+
+  "theme.toggle": "Toggle theme",
+  "pwa.install": "Install the app",
+  "pwa.iosHelp": "In Safari tap Share, then choose “Add to Home Screen”.",
 };
 
 export const dictionary = { uz, ru, en };

@@ -8,6 +8,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ClipboardList,
+  Currency,
   LayoutGrid,
   Ruler,
   Scissors,
@@ -63,6 +64,7 @@ const slides: Slide[] = [
 ];
 
 const INTERVAL = 5500;
+const USE_IMAGES = false;
 
 export default function Hero() {
   const router = useRouter();
@@ -261,3 +263,4 @@ export default function Hero() {
     </section>
   );
 }
+

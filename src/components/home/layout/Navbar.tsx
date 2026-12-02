@@ -8,6 +8,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useLang } from "@/context/LanguageContext";
 import LanguageSwitcher from "./LanguageSwitcher";
 import type { TKey } from "@/i18n/dictionary";
+import ThemeToggle from "./ThemeToggle";
 
 const links: { href: string; key: TKey }[] = [
   { href: "/", key: "nav.home" },
@@ -34,8 +35,8 @@ export default function Navbar() {
     user?.role === "tailor"
       ? "/dashboard"
       : user?.role === "admin"
-      ? "/admin"
-      : "/favorites";
+        ? "/admin"
+        : "/favorites";
 
   return (
     <header className="sticky top-0 z-50 border-b border-cream-dark bg-cream/90 backdrop-blur">
@@ -80,6 +81,8 @@ export default function Navbar() {
           <div className="hidden sm:block">
             <LanguageSwitcher />
           </div>
+
+          <ThemeToggle />
 
           <Link
             href="/favorites"
@@ -162,8 +165,9 @@ export default function Navbar() {
             </Link>
           )}
 
-          <div className="mt-3 flex justify-center sm:hidden">
+          <div className="mt-3 flex items-center justify-center gap-3 sm:hidden">
             <LanguageSwitcher />
+            <ThemeToggle />
           </div>
         </nav>
       )}
