@@ -1,69 +1,83 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, Scissors, User as UserIcon } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
-import { UserRole } from "@/services/types";
-import { useSearchParams } from "next/navigation";
+import { useLang } from "@/context/LanguageContext";
+import { authSchema, type AuthValues } from "@/lib/schemas";
 import { normalizePhone } from "@/lib/phone";
-
-// "90 123 45 67" -> "+998901234567"
-// const normalizePhone = (value: string) => {
-//   const digits = value.replace(/\D/g, "");
-//   return "+998" + digits.slice(-9);
-// };
 
 export default function AuthForm({ mode }: { mode: "login" | "register" }) {
   const router = useRouter();
-  const { login, register } = useAuth();
-  const isRegister = mode === "register";
   const params = useSearchParams();
-  const [role, setRole] = useState<UserRole>(
-    params.get("role") === "tailor" ? "tailor" : "client",
-  );
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const { login, register: registerUser } = useAuth();
+  const { t } = useLang();
+  const isRegister = mode === "register";
+  const [serverError, setServerError] = useState("");
 
-const onSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
-  setError("");
+  const schema = useMemo(() => authSchema(t, isRegister), [t, isRegister]);
 
-  const normalized = normalizePhone(phone);
-  if (!normalized) {
-    setError("Telefon raqamni to'liq kiriting (masalan, 90 123 45 67)");
-    return;
-  }
-  if (password.length < 6) {
-    setError("Parol kamida 6 ta belgidan iborat bo'lsin");
-    return;
-  }
-  if (isRegister && name.trim().length < 2) {
-    setError("Ismingizni kiriting");
-    return;
-  }
+  const {
+    register,
+    handleSubmit,
+    watch,
+    setValue,
+    trigger,
+    formState: { errors, isSubmitting, isSubmitted },
+  } = useForm<AuthValues>({
+    resolver: zodResolver(schema),
+    mode: "onTouched",
+    defaultValues: {
+      name: "",
+      phone: "",
+      password: "",
+      role: params.get("role") === "tailor" ? "tailor" : "client",
+    },
+  });
 
-  setLoading(true);
-  try {
-    const user = isRegister
-      ? await register({ name: name.trim(), phone: normalized, password, role })
-      : await login({ phone: normalized, password });
-    router.push(
-      user.role === "tailor" ? "/dashboard" : user.role === "admin" ? "/admin" : "/"
-    );
-  } catch (err) {
-    setError(err instanceof Error ? err.message : "Xatolik yuz berdi");
-  } finally {
-    setLoading(false);
-  }
-};
+  const role = watch("role");
 
-  const inputClass =
-    "w-full rounded-xl border border-cream-dark bg-white px-4 py-3 text-sm outline-none focus:border-brand-500";
+  // Til almashganda ko'rinib turgan xatolar ham yangi tilda chiqadi
+  useEffect(() => {
+    if (isSubmitted) trigger();
+  }, [schema, isSubmitted, trigger]);
+
+  const onSubmit = handleSubmit(async (values) => {
+    setServerError("");
+    const phone = normalizePhone(values.phone)!;
+    try {
+      const user = isRegister
+        ? await registerUser({
+            name: values.name.trim(),
+            phone,
+            password: values.password,
+            role: values.role,
+          })
+        : await login({ phone, password: values.password });
+
+      router.push(
+        user.role === "tailor"
+          ? "/dashboard"
+          : user.role === "admin"
+          ? "/admin"
+          : "/"
+      );
+    } catch (err) {
+      setServerError(err instanceof Error ? err.message : "Xatolik yuz berdi");
+    }
+  });
+
+  const field = (invalid: boolean) =>
+    `w-full rounded-xl border bg-white px-4 py-3 text-sm outline-none ${
+      invalid ? "border-red-400" : "border-cream-dark focus:border-brand-500"
+    }`;
+
+  const err = (msg?: string) =>
+    msg ? <p className="mt-1 text-xs text-red-600">{msg}</p> : null;
 
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-md items-center px-4 py-10">
@@ -79,7 +93,7 @@ const onSubmit = async (e: React.FormEvent) => {
             : "Hisobingizga kiring"}
         </p>
 
-        <form onSubmit={onSubmit} className="mt-6 space-y-4">
+        <form onSubmit={onSubmit} noValidate className="mt-6 space-y-4">
           {isRegister && (
             <div className="grid grid-cols-2 gap-2">
               {(
@@ -91,7 +105,7 @@ const onSubmit = async (e: React.FormEvent) => {
                 <button
                   key={value}
                   type="button"
-                  onClick={() => setRole(value)}
+                  onClick={() => setValue("role", value)}
                   className={`flex items-center justify-center gap-2 rounded-xl border py-3 text-sm font-medium transition ${
                     role === value
                       ? "border-brand-700 bg-brand-700 text-white"
@@ -106,42 +120,57 @@ const onSubmit = async (e: React.FormEvent) => {
           )}
 
           {isRegister && (
-            <input
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Ism familiya"
-              className={inputClass}
-            />
+            <div>
+              <input
+                {...register("name")}
+                placeholder="Ism familiya"
+                aria-invalid={!!errors.name}
+                className={field(!!errors.name)}
+              />
+              {err(errors.name?.message)}
+            </div>
           )}
 
-          <div className="flex items-center rounded-xl border border-cream-dark bg-white focus-within:border-brand-500">
-            <span className="pl-4 text-sm text-ink/60">+998</span>
-            <input
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              type="tel"
-              inputMode="numeric"
-              placeholder="90 123 45 67"
-              className="w-full rounded-xl px-3 py-3 text-sm outline-none"
-            />
+          <div>
+            <div
+              className={`flex items-center rounded-xl border bg-white ${
+                errors.phone
+                  ? "border-red-400"
+                  : "border-cream-dark focus-within:border-brand-500"
+              }`}
+            >
+              <span className="pl-4 text-sm text-ink/60">+998</span>
+              <input
+                {...register("phone")}
+                type="tel"
+                inputMode="numeric"
+                placeholder="90 123 45 67"
+                aria-invalid={!!errors.phone}
+                className="w-full rounded-xl px-3 py-3 text-sm outline-none"
+              />
+            </div>
+            {err(errors.phone?.message)}
           </div>
 
-          <input
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            type="password"
-            placeholder="Parol"
-            className={inputClass}
-          />
+          <div>
+            <input
+              {...register("password")}
+              type="password"
+              placeholder="Parol"
+              aria-invalid={!!errors.password}
+              className={field(!!errors.password)}
+            />
+            {err(errors.password?.message)}
+          </div>
 
-          {error && <p className="text-sm text-red-600">{error}</p>}
+          {serverError && <p className="text-sm text-red-600">{serverError}</p>}
 
           <button
             type="submit"
-            disabled={loading}
+            disabled={isSubmitting}
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-700 py-3 font-medium text-white hover:bg-brand-800 disabled:opacity-60"
           >
-            {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+            {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
             {isRegister ? "Ro'yxatdan o'tish" : "Kirish"}
           </button>
         </form>

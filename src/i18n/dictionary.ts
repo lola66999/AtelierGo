@@ -80,6 +80,14 @@ const uz = {
   "pwa.install": "Ilovani o'rnatish",
   "pwa.iosHelp":
     "Safari'da «Ulashish» tugmasini bosing, so'ng «Bosh ekranga qo'shish» ni tanlang.",
+
+  // Forma xatolari
+  "val.phone": "Telefon raqamni to'liq kiriting (masalan, 90 123 45 67)",
+  "val.passwordMin": "Parol kamida 6 ta belgidan iborat bo'lsin",
+  "val.nameMin": "Ismingizni kiriting",
+  "val.descMin": "Nima kerakligini batafsilroq yozing (kamida 10 ta belgi)",
+  "val.budget": "Byudjet musbat son bo'lsin",
+  "val.date": "Sana o'tib ketgan bo'lmasin",
 };
 
 export type TKey = keyof typeof uz;
@@ -157,6 +165,13 @@ const ru: Dict = {
   "pwa.install": "Установить приложение",
   "pwa.iosHelp":
     "В Safari нажмите «Поделиться», затем выберите «На экран Домой».",
+
+  "val.phone": "Введите номер полностью (например, 90 123 45 67)",
+  "val.passwordMin": "Пароль должен содержать не менее 6 символов",
+  "val.nameMin": "Введите ваше имя",
+  "val.descMin": "Опишите подробнее, что нужно (не менее 10 символов)",
+  "val.budget": "Бюджет должен быть положительным числом",
+  "val.date": "Дата не должна быть в прошлом",
 };
 
 const en: Dict = {
@@ -229,6 +244,14 @@ const en: Dict = {
   "theme.toggle": "Toggle theme",
   "pwa.install": "Install the app",
   "pwa.iosHelp": "In Safari tap Share, then choose “Add to Home Screen”.",
+
+  "val.phone": "Enter the full phone number (e.g. 90 123 45 67)",
+  "val.passwordMin": "Password must be at least 6 characters",
+  "val.nameMin": "Enter your name",
+  "val.descMin":
+    "Describe what you need in more detail (at least 10 characters)",
+  "val.budget": "Budget must be a positive number",
+  "val.date": "The date must not be in the past",
 };
 
 export const dictionary = { uz, ru, en };
